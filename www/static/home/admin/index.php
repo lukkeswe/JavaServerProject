@@ -117,6 +117,7 @@ if (isset($_COOKIE["javasession"])){
                     <button class="createBtn popUp" id="createFileBtn"><span class="description">New File</span></button>
                     <button class="createBtn popUp" id="createFolderBtn"><span class="description">New Folder</span></button>
                     <button class="createBtn popUp" id="uploadSomeBtn"><span class="description">Upload</span></button>
+                    <button class="createBtn popUp"><span class="description">New Blog</span><a href="/blog/" target="_blank">📓</a></button>
                 </div>
                 <div id="newFileOptions" class="newOptions" style="display: none;">
                     <input type="text" id="newFilename" class="textInput" value="filename">

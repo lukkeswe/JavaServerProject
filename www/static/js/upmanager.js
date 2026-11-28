@@ -140,7 +140,7 @@ export async function saveBlog(blob, path = "", filename){
         return;
     }
     if (!isValidPath(path) && path != ""){
-        alert("Invalid path!");
+        alert("Invalid path!" + path);
         return;
     }
     const content = await blob.text();
@@ -391,7 +391,7 @@ export function isValidPath(path) {
     const validPattern = /^[a-zA-Z0-9._-]+$/;
 
     // Split into parts by "/"
-    const parts = path.split("/");
+    const parts = path.replace(/\/$/, "").split("/");
 
     for (const part of parts) {
         if (!part) return false;

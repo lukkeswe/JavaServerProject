@@ -17,6 +17,7 @@ Services:
 	
 	Name: cloudflared-tunnel
 	Configfile: /etc/systemd/system/cloudflared-tunnel.service
+	Setup: /usr/bin/cloudflared --no-autoupdate --config /etc/cloudflared/config.yml tunnel run
 	Status: active (working ✅)
 
 See logs: journalctl -u jlnserver.service -e

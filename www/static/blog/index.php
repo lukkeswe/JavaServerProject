@@ -61,7 +61,7 @@ if (isset($_COOKIE["javasession"])){
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Blog creater tool</title>
+  <title>Tekknat | Blog creator tool | <?php echo $db->domain;?></title>
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="css/style.css">
   <script src="../js/upmanager.js"></script>
@@ -87,24 +87,32 @@ if (isset($_COOKIE["javasession"])){
   </div>
   <header>
     <div id="toolbar" class="toolbar">
-      <div class="title">Blog creater tool — ブログ作成ツール</div>
-      <div class="muted" style="margin-left:12px">簡単にブログを作ってHTMLをダウンロード</div>
+      <div class="title">Blog creator tool | <?php echo $db->domain;?></div>
+      <div class="muted" style="margin-left:12px">Build & edit fast using blocks</div>
       <div class="controls">
-        <button id="addTitle">＋タイトル追加</button>
-        <button id="addText">＋ 文章を追加</button>
-        <button id="addImage">＋ 画像を追加</button>
-        <label><input type="checkbox" id="toggleBase64" checked> Base64画像</label>
-        <button id="download">↓ HTMLをダウンロード</button>
-        <button id="save">↑ BLOGを保存</button>
+        <button id="addTitle">＋Title</button>
+        <button id="addText">＋Paragraph</button>
+        <button id="addImage">＋Image</button>
+        <label><input type="checkbox" id="toggleBase64" checked> Base64</label>
+        <button id="download">↓ Download HTML</button>
+        <button id="save">↑ Save BLOG</button>
         <input id="hiddenFile" type="file" accept="image/*" style="display:none" />
       </div>
     </div>
   </header>
 
-  <main>
-    <div class="canvas" id="canvas" aria-label="ブログキャンバス"></div>
-    <div class="muted" style="margin-top:8px">各ブロックにマウスを合わせると、ブロックの上に編集ボタン（オーバーレイ）が表示されます。</div>
-  </main>
+  <button id="addHeader">+ Add header</button>
+  <div id="headerBlock" class="hidden">
+    <div id="addLogo" class="headerLogo"></div>
+    <h1 class="headerTitle" contenteditable="true">Title</h1>
+  </div>
+  <div class="blog-layout">
+    <aside class="ad-space">Advertisement</aside>
+    <main>
+      <div class="canvas" id="canvas" aria-label="Canvas"></div>
+    </main>
+    <aside class="ad-space">Advertisement</aside>
+  </div>
 
   <footer>Norlund J. Lukas</footer>
 
@@ -114,7 +122,10 @@ if (isset($_COOKIE["javasession"])){
     const miniExplorer = document.getElementById('miniExplorer');
     const loadImage = document.getElementById("loadImage");
     const toolbar = document.getElementById('toolbar');
+    const headerBlock = document.getElementById('headerBlock');
+    const addLogo = document.getElementById('addLogo');
     const canvas = document.getElementById('canvas');
+    const addHeader = document.getElementById('addHeader');
     const addTitleBtn = document.getElementById('addTitle');
     const addTextBtn = document.getElementById('addText');
     const addImageBtn = document.getElementById('addImage');
@@ -128,6 +139,28 @@ if (isset($_COOKIE["javasession"])){
 
     sessionStorage.setItem("domain", "<?php echo $db->domain;?>");
     const dm = new DM();
+
+    addHeader.addEventListener("click", () => {
+      headerBlock.classList.remove('hidden');
+      headerBlock.classList.add('flex');
+      addHeader.remove();
+    });
+
+    addLogo.addEventListener("click", () => {
+      hiddenFile.onchange = async e=>{
+        const f = e.target.files[0]; if(!f) return;
+        addLogo.innerHTML = "";
+        const r = new FileReader(); r.onload = ev => {
+          const img = document.createElement('img');
+          img.className = 'logoImg';
+          img.src = ev.target.result;
+          addLogo.style.background = "none";
+          addLogo.append(img);
+        }; r.readAsDataURL(f);
+        addLogo.style.background = ev.target.result;
+      };
+      hiddenFile.click();
+    });
 
     addTitleBtn.addEventListener('click', ()=> {
       const b = createBlock('title');
@@ -233,7 +266,7 @@ if (isset($_COOKIE["javasession"])){
         }
       });
 
-      const template = `<!doctype html>\n<html lang=\"ja\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>My Blog</title>\n<style>body{background:#fff;color:#111;font-family:system-ui,Arial;line-height:1.6;padding:28px;max-width:750px;margin:0 auto;margin-top:50px;box-shadow: 0 6px 20px rgba(2, 6, 10, 0.6);border-radius: 12px;}</style>\n</head>\n<body>\n${bodyInner}\n</body>\n</html>`;
+      const template = `<!doctype html>\n<html lang=\"ja\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title><?php echo $db->domain; ?></title>\n<style>${basicStyle}</style>\n</head>\n<body>\n<div class=\"blog-layout\"><aside class=\"ad-space\">Advertisment</aside><main>\n${bodyInner}\n</main><aside class=\"ad-space\">Advertisment</aside></div>\n</body>\n</html>`;
 
       const blob = new Blob([template], {type:'text/html'});
 

@@ -143,7 +143,7 @@ export async function saveBlog(blob, path = "", filename){
         return;
     }
     if (!isValidPath(path) && path != ""){
-        alert("Invalid path!");
+        alert("Invalid path! ");
         return;
     }
     const content = await blob.text();
