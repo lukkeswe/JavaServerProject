@@ -8,3 +8,6 @@ www/static/school/AfterEffects/
 www/static/school/RedBull-400-2025/
 www/static/school/
 www/static/haakcustom/
+
+# Ignore all user properties
+*.properties

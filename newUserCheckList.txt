@@ -1,0 +1,20 @@
+1. Add domain (root & "www") to domains.properties at 'www/domains.properties'
+
+2. Add domain and username (root & "exmple_com") to php.properties at 'www/php.properties'
+
+3. Create a directory for the user at '/home/lukas/users/'
+    Name the directory same name as username ("example_com").
+    Create "static" folder and "blog" folder in the directory.
+
+4. Add a ".ini" file to '/etc/php/users/'
+    Use the tamplate and change the "base dir" to the new user's "static" folder.
+    Name the new ".ini" file same as the user ("example_com.ini").
+
+5. Add the user to the database -> table = "users"
+
+6. Restart the njl system/application ("jlnserver")
+
+7. Add the domain (root & "www") to the tunnel config at '/etc/cloudflared/config.yml'
+    Configure the domain to "http://localhost:80".
+
+8. Restart cloudflare

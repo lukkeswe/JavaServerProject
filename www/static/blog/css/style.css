@@ -263,6 +263,10 @@ footer {
 
 /* small responsive */
 @media (max-width: 640px) {
+  button, select, input, label {
+    font-size: 10px;
+  }
+  
   .toolbar {
     flex-wrap: wrap;
   }
@@ -270,5 +274,31 @@ footer {
     width: 100%;
     margin: 0;
     justify-content: space-between;
+    gap: 4px;
+  }
+  .blog-layout {
+    grid-template-columns: none;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .ad-space {
+    height: 160px;
+    min-height: 0px;
+    max-height: none;
+    width: 100%;
+  }
+
+  .canvas {
+    min-width: 0px;
+  }
+
+  .text-content.medium {
+    font-size: 12px;
+  }
+
+  .text-content.large {
+    font-size: 18px;
   }
 }
