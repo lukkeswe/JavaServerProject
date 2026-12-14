@@ -156,6 +156,16 @@ public class Main {
             boolean isVideo = false;
             // Resolve path
             Path resolvePath = Paths.get(userPath, "static", requestPath).normalize();
+
+            Path requestedPath = Paths.get(userPath, "static", requestPath).normalize();
+            if (Files.isDirectory(requestedPath) && !requestPath.endsWith("/")) {
+                exchange.getResponseHeaders().set("Location", requestPath + "/");
+
+                exchange.sendResponseHeaders(301, -1);
+                exchange.close();
+                return;
+            }
+
             // If the requested file is a html file
             if (requestPath.endsWith(".html")) {
                 System.out.println("-- Requested HTML file --");
@@ -192,9 +202,9 @@ public class Main {
                     System.out.println("Proccessing: " + resolvePath.toString() + "/index.php");
                     // Proccess the requested PHP file
                     response = runPhp(exchange);
-                } else if (Files.exists(Paths.get(userPath, "blog", requestPath, "index.blog"))) {
+                } else if (Files.exists(Paths.get(resolvePath.toString() + "/index.blog"))) {
                     contentType = "text/html";
-                    response = Files.readAllBytes(Paths.get(userPath, "blog", requestPath, "index.blog"));
+                    response = Files.readAllBytes(Paths.get(userPath, "blog", requestPath, "index.html"));
                 }
             } else if (requestPath.endsWith(".blog")){
                 System.out.println("-- Requested BLOG file --");
@@ -331,7 +341,7 @@ public class Main {
                 else if (resolvePath.toString().endsWith(".js")) contentType = "application/javascript";
                 else if (resolvePath.toString().toLowerCase().endsWith(".pdf")) contentType = "application/pdf";
                 // Check if the file exists
-                System.out.println("    : " + resolvePath.toString());
+                System.out.println("ResolvePath: " + resolvePath.toString());
                 if (Files.exists(resolvePath)) response = Files.readAllBytes(resolvePath);
                 else contentType = "text/html";
             }
@@ -360,6 +370,7 @@ public class Main {
                 if (Files.exists(resolvePath)) response = Files.readAllBytes(resolvePath);
 
             }
+            
             if (response == null) {
                 // Cycle through the supported file formats
                 for (String extension : IMAGE_EXTENSIONS){
